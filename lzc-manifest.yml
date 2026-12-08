@@ -1,26 +1,28 @@
 lzc-sdk-version: 0.1
-name: 即时通讯多合一
-package: iamxiaoe.lzcapp.imallinone
-version: 0.0.1
-description:
-license: https://choosealicense.com/licenses/mit/
-homepage:
-author:
+ext_config:
+  enable_clientfs_access: true
+
 application:
   subdomain: im
   routes:
     - /=http://imallinone.iamxiaoe.lzcapp.imallinone.lzcapp:6901
   depends_on:
     - imallinone
-  multi_instance: true # 是否启用多实例
-  background_task: true #是否存在后台任务，若存在则系统不会对此app进行主动休眠等操作
+  multi_instance: true
+  background_task: false
+  gpu_accel: true
+  use_accel: true
 
 services:
   imallinone:
-    image: registry.lazycat.cloud/lzc-im-all-in-one:0.1.0
+    image: embed:imallinone
+    environment:
+      - TZ=Asia/Shanghai
+      - LANG=zh_CN.UTF-8
+      # Keep both new and existing Firefox profiles on the persistent mount.
+      - MOZ_LEGACY_HOME=1
     binds:
-      - /lzcapp/run/home/imallinone/QQ:/home/lazycat/.config/QQ
-      - /lzcapp/run/home/imallinone/firefox:/home/lazycat/.mozilla
-      - /lzcapp/run/home/imallinone/wechat:/home/lazycat/Documents/xwechat_files
-      - /lzcapp/run/home/imallinone/wechat-cache:/home/lazycat/.xwechat
-      - /lzcapp/run/home/imallinone/telegram:/home/lazycat/.local/share/TelegramDesktop
+      - /lzcapp/var/imallinone/QQ:/home/lazycat/.config/QQ
+      - /lzcapp/var/imallinone/firefox:/home/lazycat/.mozilla
+      - /lzcapp/var/imallinone/wechat:/home/lazycat/Documents/xwechat_files
+      - /lzcapp/var/imallinone/wechat-cache:/home/lazycat/.xwechat

@@ -1,0 +1,17 @@
+package: iamxiaoe.lzcapp.imallinone
+version: 0.0.17
+name: 即时通讯多合一
+description: 微信、QQ 和 Firefox 多合一，支持本地中文输入法和剪贴板共享。
+license: https://choosealicense.com/licenses/mit/
+min_os_version: 1.5.0
+unsupported_platforms:
+  - ios
+  - android
+
+locales:
+  zh:
+    name: 即时通讯多合一
+    description: 微信、QQ 和 Firefox 多合一，支持本地中文输入法和剪贴板共享。
+  en:
+    name: All-in-one IM
+    description: WeChat, QQ, and Firefox with local Chinese input and clipboard sharing.
